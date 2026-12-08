@@ -1,0 +1,48 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    // Default: semua perintah terminal harus minta izin
+    { "action": "shell", "resource": "*", "effect": "ask" },
+
+    // Perintah aman yang sering dipakai: boleh langsung
+    { "action": "shell", "resource": "cargo test *", "effect": "allow" },
+    { "action": "shell", "resource": "cargo fmt *", "effect": "allow" },
+    { "action": "shell", "resource": "cargo clippy *", "effect": "allow" },
+    { "action": "shell", "resource": "npm run types:check *", "effect": "allow" },
+    { "action": "shell", "resource": "npm run check *", "effect": "allow" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "laravel route:list *", "effect": "allow" },
+    { "action": "shell", "resource": "laravel migrate:status *", "effect": "allow" },
+    { "action": "shell", "resource": "laravel list *", "effect": "allow" },
+
+    // Perintah berbahaya: dilarang total
+    { "action": "shell", "resource": "rm *", "effect": "deny" },
+    { "action": "shell", "resource": "laravel migrate:fresh *", "effect": "deny" },
+    { "action": "shell", "resource": "cargo run * migrate:fresh *", "effect": "deny" },
+    { "action": "shell", "resource": "dropdb *", "effect": "deny" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "git reset --hard *", "effect": "deny" },
+
+    // File rahasia tidak boleh diubah AI
+    { "action": "edit", "resource": ".env", "effect": "deny" },
+  ],
+  "commands": {
+    "test": {
+      "description": "Jalankan test Rust (cargo test)",
+      "template": "Jalankan `cargo test $ARGUMENTS` lalu laporkan ringkasan hasilnya.",
+    },
+    "check": {
+      "description": "Format, lint, typecheck, dan test (Rust + Frontend)",
+      "template": "Jalankan `cargo fmt`, `cargo clippy --all-targets`, `cargo test`, `npm run types:check`, dan `npm run check`, lalu laporkan hasilnya.",
+    },
+    "routes": {
+      "description": "Lihat daftar route aplikasi via Laravel CLI",
+      "template": "Jalankan `laravel route:list` lalu tampilkan daftar route aplikasi secara ringkas.",
+    },
+    "migrate-status": {
+      "description": "Cek status migration database (aman, tanpa ubah data)",
+      "template": "Jalankan `laravel migrate:status` lalu laporkan status setiap migration.",
+    },
+  },
+}
