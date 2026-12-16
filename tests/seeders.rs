@@ -15,7 +15,7 @@ async fn seeded_user_can_log_in(app: Application) -> laravel::Result<()> {
     app.post("/login")
         .form([("email", DEMO_EMAIL), ("password", "password")])
         .await
-        .assert_redirect_to("/subscriptions")
+        .assert_redirect_to("/dashboard")
         .assert_authenticated_as(&user);
 
     Ok(())

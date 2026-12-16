@@ -4,6 +4,7 @@ use laravel::prelude::*;
 use laravel::routing::resource;
 
 use crate::http::handlers::auth;
+use crate::http::handlers::dashboard;
 use crate::http::handlers::subscriptions;
 use crate::http::handlers::welcome;
 
@@ -16,6 +17,7 @@ pub fn routes(route: &mut Router) {
     });
 
     route.middleware(Authenticate).group(|route| {
+        route.get("/dashboard", dashboard::index);
         route.post("/logout", auth::logout);
         resource!(subscriptions);
     });

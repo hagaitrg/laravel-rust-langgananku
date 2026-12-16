@@ -129,8 +129,8 @@ Kebutuhan: kirim setiap pagi untuk tagihan yang akan jatuh tempo; satu tagihan h
   - Handler `destroy` + policy.
   - Tes: pemilik bisa hapus; user lain tidak bisa.
 
-- [ ] 7. **Dashboard ringkasan**
-  - `dashboard::index`: total pengeluaran bulanan (tahunan/12) + 5 tagihan terdekat (aktif, milik user). Halaman Dashboard (BI).
+- [x] 7. **Dashboard ringkasan**
+  - `dashboard::index`: total pengeluaran bulanan dari langganan aktif (tahunan/12) lewat `Subscription::monthly_cost()` + 5 tagihan terdekat (aktif, milik user). Halaman Dashboard (BI).
   - Tes: total benar (campuran bulanan/tahunan, hanya aktif milik user); 5 terdekat urut benar; isolasi user.
 
 - [ ] 8. **Pengingat email harian + idempotensi**

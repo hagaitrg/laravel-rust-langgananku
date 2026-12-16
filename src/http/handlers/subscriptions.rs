@@ -45,7 +45,6 @@ pub struct SubscriptionForm {
     pub is_active: bool,
 }
 
-#[laravel::auth::page(home)]
 pub async fn index(Authenticated(user): Authenticated<User>) -> laravel::Result<Page> {
     let subscriptions = Subscription::query()
         .filter(Subscription::user_id.eq(user.id))

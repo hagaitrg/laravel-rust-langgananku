@@ -40,6 +40,13 @@ impl Subscription {
     pub fn next_billing_date_for(billing_cycle: BillingCycle, started_at: Date, today: Date) -> laravel::Result<Date> {
         billing_cycle.next_billing_date(started_at, today)
     }
+
+    pub fn monthly_cost(&self) -> i64 {
+        match self.billing_cycle {
+            BillingCycle::Monthly => self.amount,
+            BillingCycle::Yearly => self.amount / 12,
+        }
+    }
 }
 
 #[model]

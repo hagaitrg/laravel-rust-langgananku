@@ -41,15 +41,13 @@ async fn user_can_log_in_and_then_open_subscriptions(app: Application) -> larave
         .form([("email", user.email.as_str()), ("password", "password")])
         .await;
 
-    response
-        .assert_redirect_to("/subscriptions")
-        .assert_authenticated_as(&user);
+    response.assert_redirect_to("/dashboard").assert_authenticated_as(&user);
 
-    app.get("/subscriptions")
+    app.get("/dashboard")
         .with_cookies_from(&response)
         .await
         .assert_inertia()
-        .component("Subscriptions/Index");
+        .component("Dashboard/Index");
 
     Ok(())
 }
@@ -61,7 +59,7 @@ async fn logged_in_user_is_redirected_away_from_login(app: Application) -> larav
     app.get("/login")
         .acting_as(&user)
         .await
-        .assert_redirect_to("/subscriptions");
+        .assert_redirect_to("/dashboard");
 
     Ok(())
 }
@@ -75,7 +73,7 @@ async fn user_can_log_out(app: Application) -> laravel::Result<()> {
         .form([("email", user.email.as_str()), ("password", "password")])
         .await;
 
-    login.assert_redirect_to("/subscriptions");
+    login.assert_redirect_to("/dashboard");
 
     let logout = app.post("/logout").with_cookies_from(&login).await;
 
