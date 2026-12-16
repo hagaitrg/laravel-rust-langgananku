@@ -104,15 +104,15 @@ Kebutuhan: kirim setiap pagi untuk tagihan yang akan jatuh tempo; satu tagihan h
 
 ## Langkah kerja kecil (checklist)
 
-- [ ] 1. **Fondasi auth minimal (prasyarat #1)**
+- [x] 1. **Fondasi auth minimal (prasyarat #1)**
   - Tambah route/handler/halaman login (dan logout) minimum agar ada "user yang login" nyata; gunakan factory user untuk test.
   - Tes: guest diarahkan ke login; user bisa login/logout; halaman terlindungi butuh auth.
 
-- [ ] 2. **Skema & model langganan**
+- [x] 2. **Skema & model langganan**
   - Migrasi `create_subscriptions_table` + model `Subscription` + enum `BillingCycle` + relasi `User::subscriptions` + factory + policy dasar.
   - Tes: factory valid; relasi user->subscriptions; default/enum tersimpan benar.
 
-- [ ] 3. **Logika hitung tanggal tagihan berikutnya (domain)**
+- [x] 3. **Logika hitung tanggal tagihan berikutnya (domain)**
   - Fungsi/method murni hitung `next_billing_date` dari `started_at` + siklus relatif ke tanggal acuan.
   - Tes unit: bulanan/tahunan, start masa lalu/jauh, akhir bulan (31 Jan), tahun kabisat, sudah lewat beberapa siklus.
 

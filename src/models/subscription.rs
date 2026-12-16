@@ -13,6 +13,29 @@ pub enum BillingCycle {
     Yearly,
 }
 
+impl BillingCycle {
+    pub fn next_billing_date(self, started_at: Date, today: Date) -> laravel::Result<Date> {
+        if started_at >= today {
+            return Ok(started_at);
+        }
+
+        let mut cycles = 1_i64;
+
+        loop {
+            let candidate = match self {
+                BillingCycle::Monthly => started_at.checked_add(cycles.months())?,
+                BillingCycle::Yearly => started_at.checked_add(cycles.years())?,
+            };
+
+            if candidate >= today {
+                return Ok(candidate);
+            }
+
+            cycles += 1;
+        }
+    }
+}
+
 #[model]
 pub struct Subscription {
     pub id: u64,
