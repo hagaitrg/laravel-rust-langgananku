@@ -105,8 +105,9 @@ Kebutuhan: kirim setiap pagi untuk tagihan yang akan jatuh tempo; satu tagihan h
 ## Langkah kerja kecil (checklist)
 
 - [x] 1. **Fondasi auth minimal (prasyarat #1)**
-  - Tambah route/handler/halaman login (dan logout) minimum agar ada "user yang login" nyata; gunakan factory user untuk test.
-  - Tes: guest diarahkan ke login; user bisa login/logout; halaman terlindungi butuh auth.
+  - Route/handler/halaman login dan logout minimum tersedia di `/login`; session guard memakai `Users<User>`.
+  - Seeder user demo tersedia via `laravel db:seed` (`demo@langgananku.test` / `password`), idempotent.
+  - Tes: guest diarahkan ke login; user bisa login/logout (termasuk user hasil seeder); halaman terlindungi butuh auth.
 
 - [x] 2. **Skema & model langganan**
   - Migrasi `create_subscriptions_table` + model `Subscription` + enum `BillingCycle` + relasi `User::subscriptions` + factory + policy dasar.
@@ -116,15 +117,15 @@ Kebutuhan: kirim setiap pagi untuk tagihan yang akan jatuh tempo; satu tagihan h
   - Fungsi/method murni hitung `next_billing_date` dari `started_at` + siklus relatif ke tanggal acuan.
   - Tes unit: bulanan/tahunan, start masa lalu/jauh, akhir bulan (31 Jan), tahun kabisat, sudah lewat beberapa siklus.
 
-- [ ] 4. **Create + List langganan (scoped ke user)**
+- [x] 4. **Create + List langganan (scoped ke user)**
   - Route/handler `index`, `create`, `store` + form `Valid<T>`; `user_id` dari auth; `next_billing_date` dihitung; halaman Index/Create (BI).
   - Tes HTTP: guest ditolak; validasi gagal; store sukses milik user & next_billing_date benar; index hanya milik user sendiri.
 
-- [ ] 5. **Show/Edit/Update + otorisasi policy**
-  - Handler `show/edit/update` + route model binding + `user.authorize(...)`.
-  - Tes: pemilik bisa lihat/edit/update; user lain ditolak (403/404 sesuai keputusan) & data tidak berubah; update hitung ulang next_billing_date saat relevan.
+- [x] 5. **Show/Edit/Update + otorisasi policy**
+  - Handler `show/edit/update` + query record yang di-scope ke user login + `user.authorize(...)`.
+  - Tes: pemilik bisa lihat/edit/update; user lain ditolak (404) & data tidak berubah; update hitung ulang next_billing_date saat relevan.
 
-- [ ] 6. **Delete**
+- [x] 6. **Delete**
   - Handler `destroy` + policy.
   - Tes: pemilik bisa hapus; user lain tidak bisa.
 

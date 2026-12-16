@@ -1,77 +1,68 @@
-import { useEffect, useRef, useState } from 'react';
-
-import laravel from '../../images/laravel.svg';
-import sky from '../../images/sky.webp';
+import { Head, Link } from '@inertiajs/react';
 
 interface Props {
     laravelVersion: string;
 }
 
-const docs = 'https://laravel.com/rust/docs';
-
 export default function Welcome({ laravelVersion }: Props) {
     return (
-        <>
-            <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-white text-[#706f6c]">
-                <Terrain />
+        <div className="min-h-screen px-4 py-6 text-ink sm:px-6">
+            <Head title="Selamat Datang" />
 
-                <footer className="absolute inset-x-0 bottom-6 flex items-center justify-center gap-4">
-                    <img
-                        src={laravel}
-                        alt="Laravel"
-                        title={`Laravel for Rust v${laravelVersion}`}
-                        className="h-6 w-auto opacity-65"
-                    />
-                    <a
-                        href={docs}
-                        target="_blank"
-                        className="font-medium text-zinc-400 underline decoration-zinc-500/30 underline-offset-4 transition hover:decoration-zinc-500 text-[11px]"
-                    >
-                        Documentation
-                    </a>
-                </footer>
+            <div className="mx-auto flex min-h-[calc(100vh-3rem)] w-full max-w-5xl items-center">
+                <div className="grid w-full gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+                    <section className="pixel-card bg-lavender/50 p-6 sm:p-10">
+                        <p className="pixel-badge mb-5 bg-lemon">LanggananKu</p>
+                        <h1 className="max-w-xl font-pixel text-xl leading-9 sm:text-3xl sm:leading-[3rem]">
+                            Semua langgananmu, rapi dalam satu tempat.
+                        </h1>
+                        <p className="mt-6 max-w-xl text-base leading-7 text-ink-muted">
+                            Catat layanan bulanan dan tahunan, pantau tagihan berikutnya, dan jangan sampai lupa bayar.
+                        </p>
+
+                        <div className="mt-8 flex flex-wrap gap-3">
+                            <Link href="/login" className="pixel-btn">
+                                Masuk
+                            </Link>
+                            <Link href="/subscriptions" className="pixel-btn-secondary">
+                                Lihat langganan
+                            </Link>
+                        </div>
+
+                        <p className="mt-8 text-sm text-ink-muted">Dibuat dengan Laravel for Rust v{laravelVersion}</p>
+                    </section>
+
+                    <section className="pixel-card bg-surface p-6 sm:p-8">
+                        <p className="font-pixel text-[10px] leading-5 text-ink-muted">KENAPA PAKAI INI?</p>
+                        <div className="mt-5 grid gap-4">
+                            <Feature
+                                color="bg-sky/70"
+                                title="Mudah dicatat"
+                                text="Simpan nama, harga, siklus, dan tanggal mulai."
+                            />
+                            <Feature
+                                color="bg-mint/70"
+                                title="Tagihan terpantau"
+                                text="Tanggal tagihan berikutnya dihitung otomatis."
+                            />
+                            <Feature
+                                color="bg-peach/70"
+                                title="Milikmu sendiri"
+                                text="Setiap langganan hanya bisa diakses oleh pemiliknya."
+                            />
+                        </div>
+                    </section>
+                </div>
             </div>
-        </>
+        </div>
     );
 }
 
-/** Draws the WebGPU terrain, keeping the sky image for browsers without WebGPU. */
-function Terrain() {
-    const canvas = useRef<HTMLCanvasElement>(null);
-    const [rendering, setRendering] = useState(false);
-
-    useEffect(() => {
-        let stop: (() => void) | undefined;
-        let cancelled = false;
-
-        import('../welcome/terrain')
-            .then(({ renderTerrain }) => {
-                if (cancelled || !canvas.current) return;
-                return renderTerrain(canvas.current);
-            })
-            .then((dispose) => {
-                if (!dispose) return;
-                if (cancelled) return dispose();
-                stop = dispose;
-                setRendering(true);
-            })
-            .catch(() => undefined);
-
-        return () => {
-            cancelled = true;
-            stop?.();
-        };
-    }, []);
-
+function Feature({ color, title, text }: { color: string; title: string; text: string }) {
     return (
-        <>
-            {!rendering && (
-                <div
-                    className="absolute inset-0 bg-cover bg-top bg-no-repeat opacity-20"
-                    style={{ backgroundImage: `url(${sky})` }}
-                />
-            )}
-            <canvas ref={canvas} aria-hidden className="pointer-events-none absolute inset-0 size-full" />
-        </>
+        <div className={`pixel-card-soft p-4 ${color}`}>
+            <p className="font-bold text-ink">{title}</p>
+            <p className="mt-2 text-sm leading-6 text-ink-muted">{text}</p>
+        </div>
     );
 }

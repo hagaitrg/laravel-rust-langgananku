@@ -7,8 +7,131 @@
 @source not '../../target';
 
 @theme {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+    --font-pixel: 'Press Start 2P', ui-monospace, monospace;
+    --font-body: 'Silkscreen', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Silkscreen', ui-sans-serif, system-ui, sans-serif;
+
+    --color-ink: #4a3f5c;
+    --color-ink-muted: #7a6f8a;
+    --color-paper: #fff8f2;
+    --color-surface: #fffcfa;
+    --color-lavender: #d7c6f3;
+    --color-sky: #cde7f6;
+    --color-mint: #cfe8d8;
+    --color-peach: #ffdccb;
+    --color-pink: #f6d6e3;
+    --color-lemon: #fbe9a8;
+    --color-danger: #f2b8b5;
+    --color-danger-ink: #8a3f4a;
+
+    --shadow-pixel: 4px 4px 0 0 #4a3f5c;
+    --shadow-pixel-sm: 2px 2px 0 0 #4a3f5c;
+}
+
+@layer base {
+    html {
+        background: var(--color-paper);
+    }
+
+    body {
+        min-height: 100vh;
+        background-color: var(--color-paper);
+        background-image:
+            linear-gradient(rgba(74, 63, 92, 0.035) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(74, 63, 92, 0.035) 1px, transparent 1px),
+            radial-gradient(circle at top left, #f6d6e3 0, transparent 28%),
+            radial-gradient(circle at top right, #cde7f6 0, transparent 24%);
+        background-size:
+            16px 16px,
+            16px 16px,
+            auto,
+            auto;
+        color: var(--color-ink);
+        font-family: var(--font-body);
+    }
+
+    * {
+        border-color: color-mix(in srgb, var(--color-ink) 22%, transparent);
+    }
+
+    ::selection {
+        background: var(--color-lemon);
+        color: var(--color-ink);
+    }
+
+    a {
+        color: inherit;
+    }
+}
+
+@layer components {
+    .pixel-card {
+        @apply border-[3px] border-ink bg-surface shadow-pixel;
+    }
+
+    .pixel-card-soft {
+        @apply border-2 border-ink bg-surface shadow-pixel-sm;
+    }
+
+    .pixel-btn {
+        @apply inline-flex items-center justify-center gap-2 border-2 border-ink bg-lavender px-4 py-3 font-pixel text-[10px] leading-4 text-ink shadow-pixel-sm transition-transform;
+    }
+
+    .pixel-btn:hover {
+        @apply bg-peach;
+    }
+
+    .pixel-btn:active {
+        transform: translate(2px, 2px);
+        box-shadow: 0 0 0 0 #4a3f5c;
+    }
+
+    .pixel-btn:focus-visible,
+    .pixel-btn-secondary:focus-visible,
+    .pixel-btn-danger:focus-visible,
+    .pixel-input:focus-visible,
+    .pixel-link:focus-visible {
+        outline: 2px solid var(--color-ink);
+        outline-offset: 2px;
+    }
+
+    .pixel-btn:disabled {
+        @apply cursor-not-allowed opacity-60;
+    }
+
+    .pixel-btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 border-2 border-ink bg-sky px-4 py-3 font-pixel text-[10px] leading-4 text-ink shadow-pixel-sm;
+    }
+
+    .pixel-btn-secondary:hover {
+        @apply bg-mint;
+    }
+
+    .pixel-btn-danger {
+        @apply inline-flex items-center justify-center gap-2 border-2 border-ink bg-danger px-3 py-2 font-pixel text-[9px] leading-4 text-ink shadow-pixel-sm;
+    }
+
+    .pixel-btn-danger:hover {
+        @apply bg-peach;
+    }
+
+    .pixel-input {
+        @apply mt-2 w-full border-2 border-ink bg-white px-3 py-3 text-sm text-ink shadow-pixel-sm outline-none placeholder:text-ink-muted/70;
+    }
+
+    .pixel-input:focus {
+        @apply bg-lemon/20;
+    }
+
+    .pixel-label {
+        @apply block text-sm font-bold text-ink;
+    }
+
+    .pixel-badge {
+        @apply inline-flex items-center border-2 border-ink px-2 py-1 font-pixel text-[9px] leading-4;
+    }
+
+    .pixel-link {
+        @apply underline decoration-2 underline-offset-4 hover:bg-lemon/60;
+    }
 }

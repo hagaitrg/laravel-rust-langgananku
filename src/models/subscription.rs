@@ -36,6 +36,12 @@ impl BillingCycle {
     }
 }
 
+impl Subscription {
+    pub fn next_billing_date_for(billing_cycle: BillingCycle, started_at: Date, today: Date) -> laravel::Result<Date> {
+        billing_cycle.next_billing_date(started_at, today)
+    }
+}
+
 #[model]
 pub struct Subscription {
     pub id: u64,
