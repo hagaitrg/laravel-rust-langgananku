@@ -1,6 +1,8 @@
 use laravel::auth::{Authenticatable, RememberToken};
 use laravel::hash::PasswordHash;
+use laravel::mail::Address;
 use laravel::model::{Faker, HasMany, IntoCreate, create, factory, model};
+use laravel::notification::ReceivesMail;
 use laravel::time::Timestamp;
 
 use crate::models::Subscription;
@@ -21,6 +23,12 @@ pub struct User {
 
     #[has_many]
     pub subscriptions: HasMany<Subscription>,
+}
+
+impl ReceivesMail for User {
+    fn mail_address(&self) -> Option<Address> {
+        Some(Address::new(&self.email).with_name(&self.name))
+    }
 }
 
 #[factory(User)]

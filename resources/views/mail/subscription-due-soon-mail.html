@@ -1,0 +1,14 @@
+{% extends "laravel::mail.message" %}
+
+{% block content %}
+    <h1>Pengingat tagihan langganan</h1>
+    <p>Halo,</p>
+    <p>{{ intro_line }}</p>
+    <p>
+        <strong>Nama langganan:</strong> {{ subscription_name }}<br>
+        <strong>Nominal:</strong> {{ amount_rupiah }}<br>
+        <strong>Tanggal tagihan:</strong> {{ next_billing_date }}
+    </p>
+    <p>Ini hanya pengingat agar kamu bisa menyiapkan dana sebelum tagihan diproses.</p>
+    <p>Salam,<br>LanggananKu</p>
+{% endblock %}

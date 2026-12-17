@@ -133,11 +133,11 @@ Kebutuhan: kirim setiap pagi untuk tagihan yang akan jatuh tempo; satu tagihan h
   - `dashboard::index`: total pengeluaran bulanan dari langganan aktif (tahunan/12) lewat `Subscription::monthly_cost()` + 5 tagihan terdekat (aktif, milik user). Halaman Dashboard (BI).
   - Tes: total benar (campuran bulanan/tahunan, hanya aktif milik user); 5 terdekat urut benar; isolasi user.
 
-- [ ] 8. **Pengingat email harian + idempotensi**
+- [x] 8. **Pengingat email harian + idempotensi**
   - Mailable, action/command pengingat, schedule pagi, penandaan `reminder_sent_for_date`.
   - Tes langsung action/command: kirim hanya kandidat yang tepat; tidak duplikat saat dijalankan dua kali; non-aktif/sudah terkirim tidak terkirim.
 
-- [ ] 9. **Verifikasi akhir**
+- [x] 9. **Verifikasi akhir**
   - Jalankan `cargo fmt`, `cargo clippy --all-targets`, `cargo test`; jika frontend berubah: `npm run types:check`, `npm run check` (dan build bila perlu). Laporkan hasil.
 
 ## Kasus tepi yang perlu diwaspadai
