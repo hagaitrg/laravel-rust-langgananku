@@ -93,11 +93,11 @@ export default function SubscriptionForm({ action, method, subscription }: Props
                         </Field>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-4 border-t-2 border-ink/15 pt-5">
-                        <button className="pixel-btn" type="submit" disabled={processing}>
+                    <div className="flex flex-col gap-3 border-t-2 border-ink/15 pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+                        <button className="pixel-btn w-full sm:w-auto" type="submit" disabled={processing}>
                             {processing ? 'Menyimpan...' : 'Simpan langganan'}
                         </button>
-                        <Link href="/subscriptions" className="pixel-link text-sm font-bold">
+                        <Link href="/subscriptions" className="pixel-link text-center text-sm font-bold sm:text-left">
                             Batal
                         </Link>
                     </div>

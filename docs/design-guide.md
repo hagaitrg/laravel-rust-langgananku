@@ -4,10 +4,10 @@ Panduan ini dipakai agent saat menambah/mengubah UI LanggananKu agar tampilan te
 
 ## Arah visual
 
-- **Tema**: pixel/retro ringan, ramah, dan bersih.
+- **Tema**: pixel/retro ringan, ramah, dan hidup (tidak kaku).
 - **Warna**: pastel hangat (bukan neon). Kontras teks tetap jelas.
 - **Bahasa UI**: Bahasa Indonesia.
-- **Prinsip**: sederhana, mudah dibaca, terlihat seperti "kartu pixel" dengan garis tebal.
+- **Prinsip**: sederhana, mudah dibaca, terasa seperti "kartu pixel" yang playful.
 
 ## Token warna (sumber: `resources/css/app.css`)
 
@@ -43,24 +43,36 @@ Gaya pixel dibuat dengan garis tebal + shadow keras (tanpa blur):
 - **Radius**: `rounded-none` atau `rounded-[2px]` (jangan rounded besar).
 - **Shadow**: `shadow-pixel` / `shadow-pixel-sm` (offset keras, warna ink).
 - **Kartu/panel**: class `.pixel-card`.
+- **Kartu interaktif**: `.pixel-card` + `pixel-hover` untuk efek angkat halus.
 - **Tombol utama**: class `.pixel-btn`.
 - **Tombol sekunder**: class `.pixel-btn-secondary`.
 - **Tombol bahaya**: class `.pixel-btn-danger`.
 - **Input/select**: class `.pixel-input`.
 - **Label**: class `.pixel-label`.
 - **Badge status**: class `.pixel-badge` + varian warna.
+- **Chip kecil**: class `.pixel-chip` untuk metadata ringan.
 
 Contoh pola:
 
 ```tsx
-<div className="pixel-card p-5">...</div>
+<div className="pixel-card pixel-hover p-5">...</div>
 <button className="pixel-btn">Simpan</button>
 <input className="pixel-input" />
 ```
 
+## Membuat UI terasa hidup (tanpa berlebihan)
+
+- Gunakan **aksen warna** berbeda per bagian (mint/sky/peach/pink/lemon) agar tidak monoton.
+- Tambahkan **ikon pixel kecil** untuk aksi/info penting.
+- Pakai **copy yang ramah** dan jelas (Bahasa Indonesia), mis. empty state yang membantu.
+- Gunakan **hover/active** yang terasa: tombol sedikit terangkat, kartu interaktif punya `pixel-hover`.
+- Animasi hanya halus/dekoratif (`animate-floaty`, `animate-pop`) dan jangan mengganggu baca/form.
+- Boleh pakai dekorasi blok/pattern kecil (`pixel-sparkle`, `pixel-dots`) selama kontras teks aman.
+- Jangan menambah animasi terus-menerus pada area input/form utama.
+
 ## Interaksi
 
-- Hover: boleh geser warna sedikit (`hover:bg-*`), jangan animasi berlebihan.
+- Hover: boleh geser warna/posisi sedikit, jangan animasi berlebihan.
 - Active tombol: terasa "ditekan" (`translate` + shadow mengecil) — sudah di-handle class tombol.
 - Focus: harus terlihat (`focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2`).
 - Disabled: `opacity-60 cursor-not-allowed`.

@@ -39,11 +39,15 @@
         background-image:
             linear-gradient(rgba(74, 63, 92, 0.035) 1px, transparent 1px),
             linear-gradient(90deg, rgba(74, 63, 92, 0.035) 1px, transparent 1px),
-            radial-gradient(circle at top left, #f6d6e3 0, transparent 28%),
-            radial-gradient(circle at top right, #cde7f6 0, transparent 24%);
+            radial-gradient(circle at 8% 10%, #f6d6e3 0, transparent 22%),
+            radial-gradient(circle at 92% 12%, #cde7f6 0, transparent 20%),
+            radial-gradient(circle at 85% 85%, #cfe8d8 0, transparent 22%),
+            radial-gradient(circle at 12% 88%, #fbe9a8 0, transparent 18%);
         background-size:
             16px 16px,
             16px 16px,
+            auto,
+            auto,
             auto,
             auto;
         color: var(--color-ink);
@@ -73,12 +77,22 @@
         @apply border-2 border-ink bg-surface shadow-pixel-sm;
     }
 
+    .pixel-hover {
+        @apply transition-transform duration-150;
+    }
+    .pixel-hover:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 0 #4a3f5c;
+    }
+
     .pixel-btn {
-        @apply inline-flex items-center justify-center gap-2 border-2 border-ink bg-lavender px-4 py-3 font-pixel text-[10px] leading-4 text-ink shadow-pixel-sm transition-transform;
+        @apply inline-flex items-center justify-center gap-2 border-2 border-ink bg-lavender px-4 py-3 font-pixel text-[10px] leading-4 text-ink shadow-pixel-sm transition-all duration-150;
     }
 
     .pixel-btn:hover {
         @apply bg-peach;
+        transform: translate(-1px, -1px);
+        box-shadow: 3px 3px 0 0 #4a3f5c;
     }
 
     .pixel-btn:active {
@@ -97,26 +111,40 @@
 
     .pixel-btn:disabled {
         @apply cursor-not-allowed opacity-60;
+        transform: none;
     }
 
     .pixel-btn-secondary {
-        @apply inline-flex items-center justify-center gap-2 border-2 border-ink bg-sky px-4 py-3 font-pixel text-[10px] leading-4 text-ink shadow-pixel-sm;
+        @apply inline-flex items-center justify-center gap-2 border-2 border-ink bg-sky px-4 py-3 font-pixel text-[10px] leading-4 text-ink shadow-pixel-sm transition-all duration-150;
     }
 
     .pixel-btn-secondary:hover {
         @apply bg-mint;
+        transform: translate(-1px, -1px);
+        box-shadow: 3px 3px 0 0 #4a3f5c;
+    }
+
+    .pixel-btn-secondary:active {
+        transform: translate(2px, 2px);
+        box-shadow: 0 0 0 0 #4a3f5c;
     }
 
     .pixel-btn-danger {
-        @apply inline-flex items-center justify-center gap-2 border-2 border-ink bg-danger px-3 py-2 font-pixel text-[9px] leading-4 text-ink shadow-pixel-sm;
+        @apply inline-flex items-center justify-center gap-2 border-2 border-ink bg-danger px-3 py-2 font-pixel text-[9px] leading-4 text-ink shadow-pixel-sm transition-all duration-150;
     }
 
     .pixel-btn-danger:hover {
         @apply bg-peach;
+        transform: translate(-1px, -1px);
+    }
+
+    .pixel-btn-danger:active {
+        transform: translate(2px, 2px);
+        box-shadow: 0 0 0 0 #4a3f5c;
     }
 
     .pixel-input {
-        @apply mt-2 w-full border-2 border-ink bg-white px-3 py-3 text-sm text-ink shadow-pixel-sm outline-none placeholder:text-ink-muted/70;
+        @apply mt-2 w-full border-2 border-ink bg-white px-3 py-3 text-sm text-ink shadow-pixel-sm outline-none placeholder:text-ink-muted/70 transition-colors;
     }
 
     .pixel-input:focus {
@@ -128,10 +156,54 @@
     }
 
     .pixel-badge {
-        @apply inline-flex items-center border-2 border-ink px-2 py-1 font-pixel text-[9px] leading-4;
+        @apply inline-flex items-center gap-1 border-2 border-ink px-2 py-1 font-pixel text-[9px] leading-4;
+    }
+
+    .pixel-chip {
+        @apply inline-flex items-center gap-2 border-2 border-ink bg-white/70 px-2 py-1 text-xs text-ink;
     }
 
     .pixel-link {
-        @apply underline decoration-2 underline-offset-4 hover:bg-lemon/60;
+        @apply underline decoration-2 underline-offset-4 transition-colors hover:bg-lemon/60;
     }
+
+    .pixel-dots {
+        background-image: radial-gradient(
+            color-mix(in srgb, var(--color-ink) 18%, transparent) 1.2px,
+            transparent 1.2px
+        );
+        background-size: 10px 10px;
+    }
+
+    .pixel-sparkle {
+        @apply pointer-events-none absolute h-4 w-4 border-2 border-ink bg-lemon shadow-pixel-sm;
+    }
+}
+
+@keyframes floaty {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes popin {
+    0% {
+        transform: scale(0.96);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.animate-floaty {
+    animation: floaty 3.2s ease-in-out infinite;
+}
+.animate-pop {
+    animation: popin 0.25s ease-out;
 }

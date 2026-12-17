@@ -51,3 +51,19 @@ export function PixelLogout(props: IconProps) {
         </svg>
     );
 }
+
+export function PixelSparkle(props: IconProps) {
+    return (
+        <svg {...base} {...props}>
+            <path d="M7 1h2v3h3v2H9v3H7V6H4V4h3V1zm2 8h1v2h2v1h-2v2H9v-2H7v-1h2V9zM2 9h1v1h1v1H3v1H2v-1H1v-1h1V9z" />
+        </svg>
+    );
+}
+
+export function PixelBell(props: IconProps) {
+    return (
+        <svg {...base} {...props}>
+            <path d="M7 2h2v1h2v1h1v5h1v2H3v-2h1V4h1V3h2V2zm0 11h2v1H7v-1zM6 5v4h4V5H9V4H7v1H6z" />
+        </svg>
+    );
+}
